@@ -1,0 +1,14 @@
+﻿PROJECT UNSTABLE
+Copyright (c) 2026 SkitMC_
+All rights reserved.
+
+No permission is granted to reproduce, redistribute, resell,
+sublicense, or create derivative works from original Project
+Unstable materials without written authorization, except
+where applicable law permits.
+
+Third-party software, template code, and assets remain
+subject to their respective licenses.
+
+Project Unstable is an independent Minecraft modification.
+It is not affiliated with or endorsed by Mojang or Microsoft.
