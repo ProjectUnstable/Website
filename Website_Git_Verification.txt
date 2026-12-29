@@ -1,0 +1,26 @@
+﻿PROJECT UNSTABLE - GITHUB VERIFICATION
+======================================
+
+LATEST COMMIT:
+4ba0be6bc3d6d42002265767d2b0c4b2b037547a
+Clean website and add Discord community section
+
+WORKING TREE:
+?? Website_Audit.txt
+?? Website_Final_Update.txt
+?? Website_Push_Final.txt
+?? Website_Push_Recovery.txt
+?? Website_Recovery_Check.txt
+?? Website_Update_GitHub.txt
+
+REMOTE:
+https://github.com/ProjectUnstable/Website.git
+
+LOCAL COMMIT:
+4ba0be6bc3d6d42002265767d2b0c4b2b037547a
+
+GITHUB MAIN:
+4ba0be6bc3d6d42002265767d2b0c4b2b037547a	refs/heads/main
+
+COMMIT MATCH:
+True

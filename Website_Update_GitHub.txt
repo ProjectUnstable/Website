@@ -1,0 +1,295 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261229163149
+Username: COLTENBLADEPRO1\tbase
+RunAs User: COLTENBLADEPRO1\tbase
+Configuration Name: 
+Machine: COLTENBLADEPRO1 (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\tbase\AppData\Local\Programs\Microsoft VS Code\5333c1dd67\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 24808
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\tbase\Desktop\ProjectUnstable-Repositories\Website\Website_Update_GitHub.txt
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5ctbase\x5cDesktop\x5cProjectUnstable-Repositories\x5cWebsite;31be1f78-9dfa-405c-b916-bd5ec5fbcd02PS C:\Users\tbase\Desktop\ProjectUnstable-Repositories\Website> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5ctbase\x5cDesktop\x5cProjectUnstable-Repositories\x5cWebsite;31be1f78-9dfa-405c-b916-bd5ec5fbcd02PS C:\Users\tbase\Desktop\ProjectUnstable-Repositories\Website> ]633;B
+PS>try {
+    Set-Location $Project
+
+    Write-Host "`n=== PROJECT UNSTABLE WEBSITE UPDATE ===" -ForegroundColor Red
+
+    if (!(Test-Path $File)) {
+        throw "index.html not found."
+    }
+
+    if (!(Test-Path (Join-Path $Project ".git"))) {
+        throw "This folder is not a Git repository."
+    }
+
+    $Html = Get-Content -LiteralPath $File -Raw
+
+    # Verify the expected existing website structure.
+    if (!$Html.Contains('id="siteSidebar"') -or !$Html.Contains('</main>')) {
+        throw "Unexpected website structure. No changes made."
+    }
+
+    # Add repository navigation.
+    if (!$Html.Contains('href="#repositories"')) {
+        $NavAnchor = '<a href="#faq"><span aria-hidden="true" class="siteNavIcon">?</span>FAQ</a>'
+
+        if (!$Html.Contains($NavAnchor)) {
+            throw "Could not locate the existing FAQ navigation."
+        }
+
+        $Html = $Html.Replace(
+            $NavAnchor,
+            $NavAnchor + '<a href="#repositories"><span class="siteNavIcon">⌘</span>Repositories</a>'
+        )
+    }
+
+    # Add repositories page.
+    if (!$Html.Contains('id="repositories"')) {
+
+        $Section = @'
+<section hidden id="repositories">
+<style>
+#repositories .repo-intro{max-width:720px;color:#aaa;line-height:1.8;margin-bottom:28px}
+#repositories .repo-card{background:linear-gradient(145deg,#171114,#0c0c0e);border:1px solid #382126;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:.2s}
+#repositories .repo-card:hover{border-color:#e00020;transform:translateY(-3px)}
+#repositories .repo-card h3{margin:0;color:#fff}
+#repositories .repo-card p{color:#aaa;line-height:1.6;margin:0}
+#repositories .repo-card .symbol{font-size:27px;color:#ff3030}
+#repositories .repo-card a{color:#ff5555;text-decoration:none}
+#repositories .repo-card button{width:100%;padding:11px;border:1px solid #66202a;border-radius:8px;background:#240d12;color:white;cursor:pointer}
+#repositories .repo-card button:hover{background:#50101b}
+#repositories .repo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+#repositories .repo-community{margin-top:25px;padding:24px;border:1px solid #382126;border-radius:14px;background:#100d0f}
+#repositories .repo-community a{margin-right:16px}
+</style>
+
+<div class="eyebrow">DEVELOPMENT NETWORK</div>
+<h2>Project Repositories</h2>
+<p class="repo-intro">
+Explore the development projects behind Unstable Project.
+Browse the repositories, inspect source code and follow development progress.
+</p>
+
+<div class="repo-grid">
+
+<article class="repo-card">
+<div class="symbol">⌘</div>
+<h3>Mod</h3>
+<p>Fabric mod, gameplay systems, NPCs, Mafia journey and universe mechanics.</p>
+<a href="https://github.com/skitmc?tab=repositories" target="_blank" rel="noopener">Browse GitHub ↗</a>
+<button onclick="copyUnstableClone('Mod')">Copy clone template</button>
+</article>
+
+<article class="repo-card">
+<div class="symbol">◈</div>
+<h3>Website</h3>
+<p>Official project website, interface and community information.</p>
+<a href="https://github.com/skitmc?tab=repositories" target="_blank" rel="noopener">Browse GitHub ↗</a>
+<button onclick="copyUnstableClone('Website')">Copy clone template</button>
+</article>
+
+<article class="repo-card">
+<div class="symbol">⌁</div>
+<h3>Bot</h3>
+<p>Discord community bot and planned project integrations.</p>
+<a href="https://github.com/skitmc?tab=repositories" target="_blank" rel="noopener">Browse GitHub ↗</a>
+<button onclick="copyUnstableClone('Bot')">Copy clone template</button>
+</article>
+
+<article class="repo-card">
+<div class="symbol">▤</div>
+<h3>Docs</h3>
+<p>Technical documentation, development records and project guides.</p>
+<a href="https://github.com/skitmc?tab=repositories" target="_blank" rel="noopener">Browse GitHub ↗</a>
+<button onclick="copyUnstableClone('Docs')">Copy clone template</button>
+</article>
+
+<article class="repo-card">
+<div class="symbol">⌬</div>
+<h3>Backend</h3>
+<p>Backend services, account infrastructure and integrations.</p>
+<a href="https://github.com/skitmc?tab=repositories" target="_blank" rel="noopener">Browse GitHub ↗</a>
+<button onclick="copyUnstableClone('Backend')">Copy clone template</button>
+</article>
+
+</div>
+
+<div class="repo-community">
+<div class="eyebrow">JOIN THE COMMUNITY</div>
+<h3>Be part of Unstable.</h3>
+<p>Follow development or join the community.</p>
+<div class="actions">
+<a class="btn primary" href="https://discord.gg/8ETDAchefZ" target="_blank" rel="noopener">Join Discord ↗</a>
+<a class="btn" href="https://github.com/skitmc" target="_blank" rel="noopener">GitHub Profile ↗</a>
+</div>
+</div>
+</section>
+'@
+
+        $Html = $Html.Replace('</main>', $Section + '</main>')
+    }
+
+    # Add copy functionality.
+    if (!$Html.Contains('function copyUnstableClone')) {
+        $Script = @'
+<script>
+function copyUnstableClone(name) {
+    const command = "git clone https://github.com/skitmc/REPLACE_WITH_" +
+        name.toUpperCase() + "_REPOSITORY_NAME.git";
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(command)
+            .then(() => alert("Clone template copied. Replace the repository name with its exact GitHub name."))
+            .catch(() => prompt("Copy clone template:", command));
+    } else {
+        prompt("Copy clone template:", command);
+    }
+}
+</script>
+'@
+        $Html = $Html.Replace('</body>', $Script + '</body>')
+    }
+
+    # Write updated website.
+    Set-Content -LiteralPath $File -Value $Html -Encoding UTF8
+
+    Write-Host "`nWEBSITE UPDATE WRITTEN" -ForegroundColor Green
+
+    # Verify important content.
+    $Verify = Get-Content -LiteralPath $File -Raw
+
+    foreach ($Required in @(
+        'id="repositories"',
+        'copyUnstableClone',
+        'https://discord.gg/8ETDAchefZ',
+        'https://github.com/skitmc',
+        'Mod',
+        'Website',
+        'Bot',
+        'Docs',
+        'Backend'
+    )) {
+        if (!$Verify.Contains($Required)) {
+            throw "Verification failed: $Required"
+        }
+    }
+
+    Write-Host "Website verification successful." -ForegroundColor Green
+
+    # Check Git remote.
+    $Remote = git remote get-url origin 2>&1
+
+    if ($LASTEXITCODE -ne 0 -or !$Remote) {
+        throw "Git origin remote is missing. Website updated locally, but not pushed."
+    }
+
+    Write-Host "`nGit remote: $Remote"
+
+    # Identify current branch.
+    $Branch = git branch --show-current
+
+    if ($LASTEXITCODE -ne 0 -or !$Branch) {
+        throw "Could not identify Git branch."
+    }
+
+    Write-Host "Branch: $Branch"
+
+    # Commit only index.html, leaving unrelated changes untouched.
+    git add -- index.html
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Git add failed."
+    }
+
+    $Changes = git diff --cached --quiet -- index.html
+    $DiffExit = $LASTEXITCODE
+
+    if ($DiffExit -eq 0) {
+        Write-Host "No new index.html changes to commit."
+    }
+    elseif ($DiffExit -eq 1) {
+        git -c user.name="SkitMC" -c user.email="skitmc@users.noreply.github.com" commit --only -m "Update Project Unstable website and repositories" -- index.html
+
+        if ($LASTEXITCODE -ne 0) {
+            throw "Git commit failed."
+        }
+    }
+    else {
+        throw "Could not inspect staged changes."
+    }
+
+    # Push current branch.
+    git push -u origin $Branch
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Git push failed. Check GitHub authentication and branch permissions."
+    }
+
+    Write-Host "`nSUCCESS: WEBSITE PUSHED TO GITHUB" -ForegroundColor Green
+    Write-Host "Repository: $Remote"
+    Write-Host "Branch: $Branch"
+    Write-Host "Updated: index.html"
+    Write-Host "Backups created: NONE"
+}
+catch {
+    Write-Host "`nERROR: $($_.Exception.Message)" -ForegroundColor Red
+    Write-Host "Check this log before retrying."
+}
+
+=== PROJECT UNSTABLE WEBSITE UPDATE ===
+
+WEBSITE UPDATE WRITTEN
+Website verification successful.
+
+Git remote: https://github.com/ProjectUnstable/Website.git
+Branch: main
+
+
+
+
+SUCCESS: WEBSITE PUSHED TO GITHUB
+Repository: https://github.com/ProjectUnstable/Website.git
+Branch: main
+Updated: index.html
+Backups created: NONE
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5ctbase\x5cDesktop\x5cProjectUnstable-Repositories\x5cWebsite;31be1f78-9dfa-405c-b916-bd5ec5fbcd02PS C:\Users\tbase\Desktop\ProjectUnstable-Repositories\Website> ]633;B
+PS>finally {
+    Stop-Transcript
+    Start-Process notepad.exe -ArgumentList "`"$OutputFile`""
+}
+>> TerminatingError(): "The term 'finally' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+The term 'finally' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+finally : The term 'finally' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the
+name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ finally {
++ ~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (finally:String) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5ctbase\x5cDesktop\x5cProjectUnstable-Repositories\x5cWebsite;31be1f78-9dfa-405c-b916-bd5ec5fbcd02PS C:\Users\tbase\Desktop\ProjectUnstable-Repositories\Website> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5ctbase\x5cDesktop\x5cProjectUnstable-Repositories\x5cWebsite;31be1f78-9dfa-405c-b916-bd5ec5fbcd02PS C:\Users\tbase\Desktop\ProjectUnstable-Repositories\Website> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5ctbase\x5cDesktop\x5cProjectUnstable-Repositories\x5cWebsite;31be1f78-9dfa-405c-b916-bd5ec5fbcd02PS C:\Users\tbase\Desktop\ProjectUnstable-Repositories\Website> ]633;B
+PS>$Project = "C:\Users\tbase\Desktop\ProjectUnstable-Repositories\Website"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5ctbase\x5cDesktop\x5cProjectUnstable-Repositories\x5cWebsite;31be1f78-9dfa-405c-b916-bd5ec5fbcd02PS C:\Users\tbase\Desktop\ProjectUnstable-Repositories\Website> ]633;B
+PS>$OutputFile = "$Project\Website_Update_GitHub.txt"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5ctbase\x5cDesktop\x5cProjectUnstable-Repositories\x5cWebsite;31be1f78-9dfa-405c-b916-bd5ec5fbcd02PS C:\Users\tbase\Desktop\ProjectUnstable-Repositories\Website> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5ctbase\x5cDesktop\x5cProjectUnstable-Repositories\x5cWebsite;31be1f78-9dfa-405c-b916-bd5ec5fbcd02PS C:\Users\tbase\Desktop\ProjectUnstable-Repositories\Website> ]633;B
+PS>Set-Location $Project
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5ctbase\x5cDesktop\x5cProjectUnstable-Repositories\x5cWebsite;31be1f78-9dfa-405c-b916-bd5ec5fbcd02PS C:\Users\tbase\Desktop\ProjectUnstable-Repositories\Website> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5ctbase\x5cDesktop\x5cProjectUnstable-Repositories\x5cWebsite;31be1f78-9dfa-405c-b916-bd5ec5fbcd02PS C:\Users\tbase\Desktop\ProjectUnstable-Repositories\Website> ]633;B
+PS>Start-Transcript -Path $OutputFile -Force
+**********************
+Windows PowerShell transcript end
+End time: 20261229163313
+**********************

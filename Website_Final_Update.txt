@@ -1,0 +1,9 @@
+﻿PROJECT UNSTABLE WEBSITE UPDATE
+================================
+
+LOCAL VERIFICATION
+Website verification successful.
+Remote: https://github.com/ProjectUnstable/Website.git
+Branch: main
+
+ERROR: warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
